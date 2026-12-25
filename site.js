@@ -10,4 +10,5 @@
     for (const block of dialog.querySelectorAll('[data-steps]')) block.hidden = !show.includes(block.dataset.steps);
     document.getElementById('open-app').hidden = inApp;
     for (const button of document.querySelectorAll('[data-download]')) button.addEventListener('click', () => dialog.showModal());
+    if (new URLSearchParams(location.search).has('kurulum')) dialog.showModal(); // link in the invitation e-mail
 })();

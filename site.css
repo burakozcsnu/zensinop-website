@@ -24,9 +24,14 @@ main section { max-width: 1100px; margin: 0 auto; padding: clamp(2rem, 6vw, 4.5r
 .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 0.75rem; padding: 0 1.75rem; border: 0; border-radius: 14px; background: #f0cfae; color: #17110c; font: 700 1.05rem Inter, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
 .cta:hover { background: #fbe0c5; }
 .note { color: var(--dim); font-size: 0.9rem; }
-.features { display: grid; gap: 2.5rem; }
-.features h2 { margin: 0; }
-.features article p { margin: 0; color: var(--dim); }
+.phones, .screens { margin: 0; padding: 0; list-style: none; }
+.phones { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 1rem; scrollbar-color: var(--line) transparent; }
+.phones:focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; }
+.phones li { flex: 0 0 min(270px, 74vw); scroll-snap-align: start; }
+.phones .phone { width: 100%; }
+.screens { display: grid; gap: 2rem; }
+.screen { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; }
+.phones p, .screens p { margin: 0; color: var(--dim); }
 .contact { text-align: center; }
 .contact p { margin-inline: auto; }
 footer { padding: 1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--dim); font-size: 0.9rem; text-align: center; }
@@ -39,7 +44,5 @@ dialog .cta, .close { width: 100%; }
 .close { min-height: 48px; margin-top: 0.75rem; border: 1px solid var(--line); border-radius: 14px; background: none; color: var(--text); font: inherit; cursor: pointer; }
 @media (min-width: 760px) {
     .hero { grid-template-columns: 1.3fr 1fr; }
-    .features { grid-template-columns: 1fr 1fr; }
-    .features h2, .features > .note { grid-column: 1 / -1; }
-    .features article { text-align: center; }
+    .screens { grid-template-columns: 1fr 1fr; }
 }
